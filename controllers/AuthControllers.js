@@ -45,8 +45,8 @@ export const userLogin =  async (req,res) => {
         expires.setDate(expires.getDate() + 7); // Set expiration to 7 days from now
         res.cookie("AuthToken" ,token , {
             path : "/",
-            sameSite: "lax",
-  secure: false,
+            sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  secure: process.env.NODE_ENV === "production",
             expires ,
             httpOnly : true,
             signed : true ,
